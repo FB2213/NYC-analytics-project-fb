@@ -10,12 +10,6 @@ distinct_vehicles AS (
     SELECT DISTINCT vehicle_type_code1 AS vehicle_type FROM stg_motor_collisions
     UNION DISTINCT
     SELECT DISTINCT vehicle_type_code2 AS vehicle_type FROM stg_motor_collisions
-    UNION DISTINCT
-    SELECT DISTINCT vehicle_type_code3 AS vehicle_type FROM stg_motor_collisions
-    UNION DISTINCT
-    SELECT DISTINCT vehicle_type_code4 AS vehicle_type FROM stg_motor_collisions
-    UNION DISTINCT
-    SELECT DISTINCT vehicle_type_code5 AS vehicle_type FROM stg_motor_collisions
 
 ),
 
