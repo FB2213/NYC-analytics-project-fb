@@ -54,9 +54,7 @@ fact AS (
         s.incident_address,
         s.bbl,
         s.agency,
-        s.due_date AS due_date_key,
-        s.resolution_date AS resolution_date_key,
-        s.resolution_action_updated_date AS resolution_description,
+        s.resolution_description,
         
         -- Calculated fields 
         TIMESTAMP_DIFF(s.closed_date, s.created_date, HOUR) AS hours_to_close,
