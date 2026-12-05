@@ -39,8 +39,8 @@ fact AS (
         s.collision_id,
         cf.factor_key,
         v.vehicle_key,
-        s.number_of_persons_injured AS number_person_injured,
-        s.number_of_persons_killed AS number_person_killed,
+        s.persons_injured AS number_person_injured,
+        s.persons_killed AS number_person_killed,
         
 
     FROM stg_motor s
