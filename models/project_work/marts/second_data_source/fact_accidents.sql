@@ -67,7 +67,7 @@ fact AS (
         ON  s.contributing_factor_vehicle_1 IS NOT DISTINCT FROM cf.contributing_problem
 
     LEFT JOIN dim_vehicle v
-        ON  s.vehicle_type_code IS NOT DISTINCT FROM v.vehicle_type  
+        ON  s.vehicle_type_code1 IS NOT DISTINCT FROM v.vehicle_type  
 )
 
 SELECT * FROM fact
