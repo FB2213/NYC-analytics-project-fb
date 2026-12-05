@@ -31,7 +31,7 @@ fact AS (
 
     SELECT
         -- Fact's own surrogate key, from the grain (this is deduped in staging)
-        {{ dbt_utils.generate_surrogate_key(['s.request_id']) }} AS service_request_key,
+        {{ dbt_utils.generate_surrogate_key(['s.request_id']) }} AS complaint_key,
         -- Degenerate dimension (business identifier)
         s.request_id as unique_key,
         -- Staging guarantees created_date: a NULL key here is a bug
@@ -41,7 +41,7 @@ fact AS (
         -- Always will have a location key
         l.location_key,
         -- Always will have a complaint type for this fact table
-        ct.complaint_type_key,
+        ct.complaint_type_key AS problem_type_key,
         -- rc.request_channel_key, -- don't have that data right now
         a.agency_key,
         
@@ -54,6 +54,10 @@ fact AS (
         s.incident_address,
         s.bbl,
         s.agency,
+        s.due_date AS due_date_key,
+        s.resolution_date AS resolution_date_key,
+        s.resolution_action_updated_date AS resolution_description,
+        
         -- Calculated fields 
         TIMESTAMP_DIFF(s.closed_date, s.created_date, HOUR) AS hours_to_close,
         TIMESTAMP_DIFF(s.closed_date, s.created_date, DAY)  AS days_to_close
